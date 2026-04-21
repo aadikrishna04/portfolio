@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadit Krishna — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Dark theme */
+        [data-theme="dark"] {
+            --bg: #0a0a0a;
+            --bg-card: #111111;
+            --bg-card-hover: #161616;
+            --border: #1e1e1e;
+            --text: #e8e8e8;
+            --text-muted: #888888;
+            --accent: #c4622a;
+            --accent-hover: #d4723a;
+            --nav-bg: rgba(10,10,10,0.85);
+            --tag-bg: rgba(196,98,42,0.12);
+            --card-hover-border: #2a2a2a;
+            --toggle-bg: #1e1e1e;
+        }
+
+        /* Light theme */
+        [data-theme="light"] {
+            --bg: #fafafa;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f5f5f5;
+            --border: #e5e5e5;
+            --text: #1a1a1a;
+            --text-muted: #666666;
+            --accent: #b5521a;
+            --accent-hover: #a0440f;
+            --nav-bg: rgba(250,250,250,0.85);
+            --tag-bg: rgba(181,82,26,0.08);
+            --card-hover-border: #d0d0d0;
+            --toggle-bg: #e5e5e5;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        nav .logo {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav .links a:hover { color: var(--text); }
+
+        /* Theme toggle */
+        .theme-toggle {
+            background: var(--toggle-bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s, border-color 0.3s;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle .toggle-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        [data-theme="light"] .theme-toggle .toggle-knob {
+            transform: translateX(20px);
+        }
+
+        .toggle-knob svg {
+            width: 11px;
+            height: 11px;
+            fill: white;
+        }
+
+        /* Sections */
+        section {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .hero-photo {
+            width: 300px;
+            height: 360px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* Divider */
+        .divider {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .divider hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--card-hover-border);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+        .card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            background: var(--tag-bg);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1.25rem;
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .card-link:hover { color: var(--accent-hover); }
+        .card-link svg { width: 14px; height: 14px; }
+
+        /* Experience */
+        .timeline { display: grid; gap: 1.5rem; }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 2rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-item:last-child { border-bottom: none; }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-top: 0.2rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .timeline-content .role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+
+        /* Hackathon grid */
+        .hack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hack-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .hack-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--card-hover-border);
+        }
+
+        .hack-card .award {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .hack-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hack-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover { color: var(--text); }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            .hero-photo {
+                width: 220px;
+                height: 264px;
+                margin: 0 auto;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav .links { gap: 1.25rem; }
+            section { padding: 4rem 1.25rem; }
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo">Aadit Krishna</a>
+    <div class="nav-right">
+        <ul class="links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#artifacts">Artifacts</a></li>
+            <li><a href="#hackathons">Hackathons</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
+            <div class="toggle-knob">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Welcome -->
+<div class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <h1>Building at the intersection of<br>AI systems and security.</h1>
+            <p>
+                I'm Aadit Krishna, a computer science student at the University of Maryland
+                and founder of Sentric Labs, an AI security platform backed by Z Fellows.
+                This portfolio showcases my work across open-source tooling, applied research,
+                and rapid prototyping &mdash; artifacts that reflect technical depth, a bias toward
+                building, and a sustained focus on making AI systems more reliable and secure.
+                Explore my projects below, or jump to my hackathon wins and professional experience.
+            </p>
+        </div>
+        <div class="hero-photo">
+            <img src="photo.png" alt="Aadit Krishna">
+        </div>
+    </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<!-- Education -->
+<section>
+    <p class="section-label">Education</p>
+    <h2 class="section-title">University of Maryland, College Park</h2>
+    <p class="section-desc" style="margin-bottom: 0;">
+        B.S. in Computer Science (Honors) &mdash; Expected May 2028 &mdash; GPA 3.84
+    </p>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- Experience -->
+<section id="experience">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Where I've Worked</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">Jun &ndash; Aug 2026</div>
+            <div class="timeline-content">
+                <h3>Amazon</h3>
+                <p class="role">Incoming SDE Intern, Finance Team</p>
+                <p>Software development engineering internship on the Finance team in New York City.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">Feb 2025 &ndash; Present</div>
+            <div class="timeline-content">
+                <h3>Sentric Labs, Inc.</h3>
+                <p class="role">Founder & CEO</p>
+                <p>
+                    Building an AI security platform for model behavior risks &mdash; threat modeling, failure mode
+                    analysis, and adversarial robustness. Received $100K from Z Fellows (&lt;1% acceptance rate)
+                    at a $1M valuation.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">Dec 2025 &ndash; Present</div>
+            <div class="timeline-content">
+                <h3>Dartmouth College</h3>
+                <p class="role">AI Researcher</p>
+                <p>
+                    Co-authoring a paper on LLM security, investigating memorization and verbatim regurgitation
+                    vulnerabilities across 12 models. Building evaluation pipelines with HuggingFace, PyTorch,
+                    and open-weight models.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">Jun 2024 &ndash; Aug 2025</div>
+            <div class="timeline-content">
+                <h3>PlantOPS</h3>
+                <p class="role">Software Engineering Intern &rarr; Full Stack Engineer</p>
+                <p>
+                    Built a Manufacturing Execution System with Next.js, Flask, and PostgreSQL. Developed an
+                    API-driven digital signature platform reducing processing time by 40+ minutes. Designed
+                    RESTful microservices with Java/Spring Boot, JWT authentication, and RBAC.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- Artifacts -->
+<section id="artifacts">
+    <p class="section-label">Artifacts</p>
+    <h2 class="section-title">Selected Work</h2>
+    <p class="section-desc">
+        Three artifacts spanning open-source infrastructure, full-stack product development, and academic writing.
+    </p>
+
+    <div class="card-grid">
+        <!-- Artifact 1: Sentric -->
+        <div class="card">
+            <h3>Sentric &mdash; Trajectory Logging for LLM Agents</h3>
+            <div class="meta">
+                <span>Open Source</span>
+                <span>Python</span>
+                <span>Feb 2025 &ndash; Present</span>
+            </div>
+            <p>
+                Sentric is the open-source trajectory logging library I built at Sentric Labs. Two lines of code
+                give you structured, replayable records of every LLM agent run &mdash; ready for evaluation and
+                fine-tuning. No backend, no API key, no vendor lock-in; just local JSON files. It auto-detects
+                OpenAI and Anthropic calls via a <code>@trace</code> decorator, tracks tokens and cost, and exports
+                to JSONL for downstream analysis. The project demonstrates my ability to design developer-facing
+                infrastructure that is minimal by default but extensible where it matters &mdash; supporting
+                OpenTelemetry, LangSmith/W&B import, scoring, and a CLI trajectory viewer.
+            </p>
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">OpenTelemetry</span>
+                <span class="tag">LLM Tooling</span>
+                <span class="tag">Open Source</span>
+            </div>
+            <a class="card-link" href="https://github.com/sentriclabs/sentric" target="_blank">
+                View on GitHub
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+        </div>
+
+        <!-- Artifact 2: Devfest-CU / Medkit -->
+        <div class="card">
+            <h3>Medkit &mdash; AI First-Aid Coaching Platform</h3>
+            <div class="meta">
+                <span>DevFest @ Columbia</span>
+                <span>Full Stack + iOS</span>
+                <span>2025</span>
+            </div>
+            <p>
+                Medkit is a full-stack first-aid coaching application I built at Columbia's DevFest hackathon.
+                The project spans a Next.js web app, Flask backend, and native iOS client &mdash; a complete
+                product across three surfaces. It demonstrates my ability to architect multi-platform systems
+                under time pressure, make pragmatic technology choices across the stack, and ship a cohesive
+                product that serves a real user need. The breadth of the build (TypeScript, Python, Swift)
+                also reflects the range of my technical skills.
+            </p>
+            <div class="tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">Flask</span>
+                <span class="tag">Swift</span>
+                <span class="tag">Full Stack</span>
+            </div>
+            <a class="card-link" href="https://github.com/aadikrishna04/Devfest-CU" target="_blank">
+                View on GitHub
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+        </div>
+
+        <!-- Artifact 3: CS Honors Proposal -->
+        <div class="card">
+            <h3>CS Honors Thesis Advising Reform &mdash; Formal Proposal</h3>
+            <div class="meta">
+                <span>University of Maryland</span>
+                <span>Academic Writing</span>
+                <span>April 2026</span>
+            </div>
+            <p>
+                A formal proposal to Dr. Dave Levin, Chair of the UMD CS Honors Program, requesting an amendment
+                to the rule requiring thesis advisors to come exclusively from UMD Computer Science faculty. The
+                proposal argues that as computer science fragments faster than any department's hiring cycle can
+                keep up with, a co-advising model &mdash; where an external faculty member provides substantive
+                research mentorship while a UMD CS professor remains the internal advisor of record &mdash; would
+                better serve students working at the frontier of emerging subfields. The document draws on peer-reviewed
+                mentorship research, institutional precedents from Stanford and Princeton, and UMD's own graduate-level
+                Special Member framework. It includes a full implementation methodology, phased schedule, and budget
+                analysis. This artifact showcases my ability to construct a rigorous, evidence-based argument and
+                navigate institutional processes to drive change.
+            </p>
+            <div class="tags">
+                <span class="tag">Policy Writing</span>
+                <span class="tag">Research</span>
+                <span class="tag">Academic Reform</span>
+                <span class="tag">Rhetoric</span>
+            </div>
+            <a class="card-link" href="https://docs.google.com/document/d/1jmuqv_0nY84IBrE-E3ve4tlQuEV1DfVzUy9nXnPehPU/edit?usp=sharing" target="_blank">
+                Read Proposal
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- Hackathons (moved last) -->
+<section id="hackathons">
+    <p class="section-label">Hackathons</p>
+    <h2 class="section-title">Competition Wins</h2>
+    <p class="section-desc">
+        Turning abstract ideas into working prototypes under pressure, collaborating in short sprints to ship real products.
+    </p>
+
+    <div class="hack-grid">
+        <div class="hack-card">
+            <p class="award">1st Place &mdash; Worlds in Action</p>
+            <h3>VibeView</h3>
+            <p>
+                The Spatial Agent Command Center. A real-time interface for managing teams of Claude Code agents,
+                featuring live terminal output with full ANSI color rendering, a Kanban task board synced with
+                Claude Code's native task system, cost/token/model analytics across your agent fleet, and a
+                voice-interactive avatar that accepts spoken commands. Built on WebSpatial, it runs in mixed
+                reality &mdash; each agent terminal becomes an independent floating window you can arrange in 3D space.
+                Works on Apple Vision Pro, Pico 4, Meta Quest, and as a standard web app on desktop.
+            </p>
+        </div>
+
+        <div class="hack-card">
+            <p class="award">3rd Place (1,000+ teams) &mdash; NexHacks</p>
+            <h3>SocialSenseAR</h3>
+            <p>
+                An assistive augmented reality platform designed to help neurodivergent individuals navigate
+                overstimulating environments and conversations. Gives users the power to dynamically reshape
+                their sensory surroundings in real-time, making the world more accessible and less overwhelming.
+                Built with a visual augmentation and asset labeling pipeline using Overshoot, Google Gemini,
+                and Meta, processing and modifying environments in real-time.
+            </p>
+        </div>
+
+        <div class="hack-card">
+            <p class="award">Best Expo Hack + Best Use of LLMs &mdash; HackPrinceton</p>
+            <h3>capitalX</h3>
+            <p>
+                An AI-powered mobile card management platform that redefines financial strategy. Leverages a
+                Gemma-27B model tuned and hosted on Modal to analyze user preferences, spending history, and
+                live transaction contexts in real time, recommending the optimal credit card for any given
+                purchase. Integrated Knot's CardSwitcher API to automatically update payment methods on
+                supported merchant websites. Built with React Native, Flask, Supabase, and Google Cloud Vision.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-links">
+        <a href="mailto:aadikr04@umd.edu">Email</a>
+        <a href="https://linkedin.com/in/aaditkrishna" target="_blank">LinkedIn</a>
+        <a href="https://github.com/aadikrishna04" target="_blank">GitHub</a>
+    </div>
+    <p>Aadit Krishna &middot; 2026</p>
+</footer>
+
+<script>
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+
+        const moon = document.querySelector('.icon-moon');
+        const sun = document.querySelector('.icon-sun');
+        if (next === 'light') {
+            moon.style.display = 'none';
+            sun.style.display = 'block';
+        } else {
+            moon.style.display = 'block';
+            sun.style.display = 'none';
+        }
+    }
+
+    // Restore saved theme or use system preference
+    (function() {
+        const saved = localStorage.getItem('theme');
+        const systemPrefers = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const theme = saved || systemPrefers;
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+            document.querySelector('.icon-moon').style.display = 'none';
+            document.querySelector('.icon-sun').style.display = 'block';
+        }
+        // Listen for system theme changes when no manual override
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+            if (!localStorage.getItem('theme')) {
+                const next = e.matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                document.querySelector('.icon-moon').style.display = next === 'dark' ? 'block' : 'none';
+                document.querySelector('.icon-sun').style.display = next === 'light' ? 'block' : 'none';
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
